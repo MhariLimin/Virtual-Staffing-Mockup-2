@@ -1,0 +1,299 @@
+/* Revisions of 3 December 2026 that also apply to Layout 2 (see ../Virtual Staffing/docs/
+   REVISIONS_2026-12-03.md), kept within Layout 2's light, minimal style. Loaded last. */
+
+/* G1: type at the Virtual Office Angels website's sizes. */
+h1 {
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+/* G2: the highlighter is a soft blue-cyan instead of orange. */
+:root,
+[data-theme='light'] {
+  --hl: rgba(14, 159, 154, 0.2);
+}
+
+[data-theme='dark'] {
+  --hl: rgba(94, 234, 212, 0.2);
+}
+
+mark {
+  background: linear-gradient(180deg, transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%);
+}
+
+/* G7: the page settles on the best view of each section. */
+html {
+  scroll-snap-type: y proximity;
+}
+
+main > section {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+
+/* G8: the logo (same as Layout 1). */
+.wordmark {
+  display: inline-grid;
+  justify-items: end;
+  line-height: 1;
+}
+
+.wordmark__name {
+  color: var(--logo-ink);
+  font-family: var(--font-head);
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.wordmark__s {
+  position: relative;
+  display: inline-block;
+}
+
+.wordmark__halo {
+  position: absolute;
+  top: -0.36em;
+  left: 50%;
+  width: 1.7em;
+  height: 0.68em;
+  overflow: visible;
+  transform: translateX(-40%) rotate(-14deg);
+}
+
+.wordmark__tag {
+  margin-top: 3px;
+  color: var(--logo-tag);
+  font-family: var(--font-head);
+  font-size: 0.55rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+:root,
+[data-theme='light'] {
+  --logo-ink: #1f5fa6;
+  --logo-tag: #9a9a9a;
+}
+
+[data-theme='dark'],
+.foot {
+  --logo-ink: #8fd0ff;
+  --logo-tag: rgba(243, 239, 230, 0.55);
+}
+
+/* H10: a clip per service tile. On the small tiles it stays hidden and fades in behind the text on
+   hover, so the grid keeps its quiet look. */
+.bento__tile--clip .bento__media {
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.bento__tile--clip:hover .bento__media,
+.bento__tile--clip:focus-within .bento__media {
+  opacity: 1;
+}
+
+.bento__tile--clip .bento__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bento__tile--clip > .bento__body {
+  margin: -22px;
+  padding: 22px;
+  border-radius: 0;
+  background: transparent;
+  transition: background-color 0.35s;
+}
+
+.bento__tile--clip:hover > .bento__body,
+.bento__tile--clip:focus-within > .bento__body {
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+}
+
+.bento__tile--clip > .bento__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100% + 44px);
+}
+
+.bento__tile--big .bento__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* AI & Tools: six skill cards. */
+.values--six {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 860px) {
+  .values--six {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AI & Tools: roadmap. */
+.roadmap-sec,
+.family-sec {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.roadmap {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0.4;
+}
+
+.roadmap__item {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-top: 30px;
+}
+
+.roadmap__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.roadmap__item.is-now .roadmap__dot {
+  background: var(--accent);
+}
+
+.roadmap__when {
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+.roadmap__item p {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap::before {
+    display: none;
+  }
+}
+
+/* About (A2): the family of websites. */
+.family {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.family__card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+
+.family__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.family__logo {
+  display: grid;
+  place-items: center start;
+  height: 60px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.family__logo img {
+  max-width: 100%;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.family__text {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.family__domain {
+  color: var(--accent);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 860px) {
+  .family {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* C1: contact opens on the form. */
+.contact-sec {
+  padding-top: clamp(120px, 14vw, 160px);
+}
+
+.contact__title {
+  margin-bottom: 18px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+/* Page openings with a looping video. */
+.phead__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The highlight hugs the words, so a following full stop sits close. */
+mark {
+  padding: 0;
+}

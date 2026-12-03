@@ -1,0 +1,17 @@
+/* Manrope (headings) and Inter (text), self-hosted: the same files as Virtual Office Angels and
+   Layout 1. SIL Open Font License 1.1 (licences beside the files in public/assets/fonts/). */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/fonts/manrope-variable.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/inter-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

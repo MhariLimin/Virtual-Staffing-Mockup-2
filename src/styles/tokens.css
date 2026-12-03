@@ -1,0 +1,64 @@
+/* Layout 2 tokens. Same Virtual Office Angels palette as Layout 1 (navy #102235, blue #075fae,
+   orange #dc4f1e, cream #f8f5ee), used the other way round: Layout 2 opens LIGHT, with a dark mode on
+   the toggle. Blue marks the team's work, orange marks actions and highlights. */
+
+:root {
+  --font-head: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 36px);
+  --space: clamp(72px, 9vw, 120px);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --navy: #102235;
+  --blue: #075fae;
+  --orange: #dc4f1e;
+  --cream: #f8f5ee;
+}
+
+:root,
+[data-theme='light'] {
+  --bg: #fbf9f4;
+  --bg-soft: #f3eee4;
+  --panel: #ffffff;
+  --panel-blue: #edf4fb;
+  --panel-orange: #fdf0ea;
+  --line: rgba(16, 34, 53, 0.1);
+  --line-strong: rgba(16, 34, 53, 0.2);
+  --text: #102235;
+  --muted: rgba(16, 34, 53, 0.68);
+  --faint: rgba(16, 34, 53, 0.45);
+  --accent: #075fae;
+  --accent-soft: #dbe9f7;
+  --hot: #c94618;
+  --hot-soft: #fbe2d6;
+  --on-hot: #ffffff;
+  --shadow: 0 18px 44px -24px rgba(16, 34, 53, 0.35);
+  --shadow-lift: 0 26px 56px -26px rgba(16, 34, 53, 0.45);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b1622;
+  --bg-soft: #0f1e2e;
+  --panel: #13263a;
+  --panel-blue: #12304d;
+  --panel-orange: #3a2016;
+  --line: rgba(243, 239, 230, 0.1);
+  --line-strong: rgba(243, 239, 230, 0.22);
+  --text: #f3efe6;
+  --muted: rgba(243, 239, 230, 0.7);
+  --faint: rgba(243, 239, 230, 0.45);
+  --accent: #6fc6ff;
+  --accent-soft: rgba(111, 198, 255, 0.16);
+  --hot: #ff8a3d;
+  --hot-soft: rgba(255, 138, 61, 0.18);
+  --on-hot: #0b1622;
+  --shadow: 0 18px 44px -24px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 26px 56px -26px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}

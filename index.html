@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-blueprint="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Virtual Staffing: Mockup Layout 2 with placeholder content (work in progress)." />
+    <meta name="robots" content="noindex, nofollow" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('vs2-theme');
+          document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href="/assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Virtual Staffing · Layout 2 (draft)</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
